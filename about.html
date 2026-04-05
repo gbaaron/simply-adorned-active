@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Simply Adorned Active</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #6B7B6E;
+            --color-primary-dark: #4A5A4D;
+            --color-primary-light: #8FA893;
+            --color-accent: #C9956B;
+            --color-accent-light: #E8C9A8;
+            --color-black: #2D2926;
+            --color-cream: #F8F5F0;
+            --color-warm-white: #FDFAF6;
+            --color-border: #D4CFC7;
+            --color-text: #2D2926;
+            --color-text-light: #6B6560;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-warm-white);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--color-warm-white);
+            border-bottom: 1px solid var(--color-border);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .site-header.scrolled {
+            box-shadow: 0 2px 20px rgba(45, 41, 38, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-black);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .nav-account {
+            display: none;
+        }
+
+        .nav-links .nav-account.visible {
+            display: block;
+        }
+
+        .nav-cta {
+            background: var(--color-primary);
+            color: var(--color-warm-white) !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            transition: background 0.3s ease, transform 0.2s ease !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--color-primary-dark) !important;
+            color: var(--color-warm-white) !important;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--color-black);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== MOBILE NAV ===== */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-warm-white);
+            z-index: 999;
+            padding: 40px 24px;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .mobile-nav a {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--color-accent);
+        }
+
+        .mobile-nav .mobile-account {
+            display: none;
+        }
+
+        .mobile-nav .mobile-account.visible {
+            display: block;
+        }
+
+        .mobile-nav .mobile-cta {
+            background: var(--color-primary);
+            color: var(--color-warm-white);
+            padding: 12px 32px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .mobile-nav .mobile-cta:hover {
+            background: var(--color-primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ===== FADE-IN ANIMATION ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: var(--color-cream);
+            padding: 100px 24px;
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--color-text-light);
+            line-height: 1.75;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--color-accent);
+            margin: 28px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== MISSION SECTION ===== */
+        .mission {
+            padding: 100px 24px;
+            background: var(--color-warm-white);
+        }
+
+        .mission-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .mission-text h2 span {
+            color: var(--color-primary);
+        }
+
+        .mission-text p {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .mission-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .mission-image {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent-light));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-image svg {
+            width: 64px;
+            height: 64px;
+            opacity: 0.6;
+        }
+
+        .mission-image .placeholder-label {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-primary-dark);
+            opacity: 0.6;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .mission-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .mission-image {
+                aspect-ratio: 16 / 10;
+                order: -1;
+            }
+        }
+
+        /* ===== VALUES SECTION ===== */
+        .values {
+            padding: 100px 24px;
+            background: var(--color-cream);
+        }
+
+        .values-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .value-card {
+            background: var(--color-warm-white);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(45, 41, 38, 0.08);
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            background: var(--color-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .value-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--color-primary);
+        }
+
+        .value-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== SCRIPTURE BANNER ===== */
+        .scripture {
+            padding: 80px 24px;
+            background: var(--color-primary-dark);
+            text-align: center;
+        }
+
+        .scripture-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .scripture-icon {
+            margin-bottom: 24px;
+        }
+
+        .scripture-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--color-accent-light);
+            opacity: 0.8;
+        }
+
+        .scripture blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            font-weight: 500;
+            font-style: italic;
+            color: var(--color-cream);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .scripture cite {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-accent-light);
+            font-style: normal;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* ===== TEAM SECTION ===== */
+        .team {
+            padding: 100px 24px;
+            background: var(--color-warm-white);
+        }
+
+        .team-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border-radius: 12px;
+            background: linear-gradient(145deg, var(--color-cream), var(--color-accent-light));
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .team-photo svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.4;
+            stroke: var(--color-primary-dark);
+        }
+
+        .team-photo .placeholder-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-primary-dark);
+            opacity: 0.4;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .team-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 4px;
+        }
+
+        .team-card .role {
+            font-size: 0.9rem;
+            color: var(--color-accent);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            padding: 100px 24px;
+            background: var(--color-cream);
+            text-align: center;
+        }
+
+        .cta-inner {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .cta p {
+            font-size: 1.05rem;
+            color: var(--color-text-light);
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-warm-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(75, 90, 77, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-warm-white);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: var(--color-black);
+            color: var(--color-cream);
+            padding: 64px 24px 0;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(248, 245, 240, 0.1);
+        }
+
+        .footer-brand .logo {
+            color: var(--color-cream);
+            font-size: 1.5rem;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand .tagline {
+            font-size: 0.9rem;
+            color: rgba(248, 245, 240, 0.6);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-cream);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            font-size: 0.875rem;
+            color: rgba(248, 245, 240, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-accent-light);
+        }
+
+        .footer-bottom {
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(248, 245, 240, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="/" class="logo">Simply <span>Adorned</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/about">Our Story</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li class="nav-account"><a href="/account">My Account</a></li>
+                    <li><a href="/signin" class="nav-cta">Sign In</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/shop">Shop</a>
+        <a href="/about">Our Story</a>
+        <a href="/contact">Contact</a>
+        <a href="/account" class="mobile-account">My Account</a>
+        <a href="/signin" class="mobile-cta">Sign In</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-inner fade-in">
+            <h1>Our Story</h1>
+            <p>We believe every woman deserves activewear that honors her faith, celebrates her strength, and moves with her through every season of life.</p>
+            <div class="hero-divider"></div>
+        </div>
+    </section>
+
+    <!-- ===== MISSION ===== -->
+    <section class="mission">
+        <div class="mission-inner">
+            <div class="mission-text fade-in">
+                <h2>Our <span>Mission</span></h2>
+                <p>Simply Adorned Active was born from a simple yet powerful conviction: women of faith shouldn't have to choose between modesty and performance when it comes to activewear. Founded in 2023, our brand was created to fill a gap in the fitness apparel market for women who want to honor God in every aspect of their lives, including how they dress.</p>
+                <p>We understand the challenge of finding workout clothes that provide full coverage without sacrificing comfort, style, or functionality. Every piece in our collection is thoughtfully designed with longer hemlines, higher necklines, and relaxed silhouettes that allow you to move freely and confidently, whether you're at the gym, on the trail, or chasing after little ones.</p>
+                <p>Our hope is that when you put on Simply Adorned, you feel empowered to pursue your health goals while staying true to your values. Because modesty and movement were always meant to go hand in hand.</p>
+            </div>
+            <div class="mission-image fade-in">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+                </svg>
+                <span class="placeholder-label">Brand Photo</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALUES ===== -->
+    <section class="values">
+        <div class="values-inner">
+            <div class="section-header fade-in">
+                <h2>Our Values</h2>
+                <p>The principles that guide every decision we make, from design to delivery.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                    </div>
+                    <h3>Modesty Without Compromise</h3>
+                    <p>Full coverage doesn't mean sacrificing style or performance. Our designs prove that modest activewear can be just as beautiful, functional, and trend-forward as anything else on the market.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+                        </svg>
+                    </div>
+                    <h3>Quality Materials</h3>
+                    <p>We source premium, performance-grade fabrics that wick moisture, stretch with your body, and stand up to the toughest workouts. Every seam and stitch is designed to last, because you deserve activewear that goes the distance.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                        </svg>
+                    </div>
+                    <h3>Faith-Driven Community</h3>
+                    <p>Simply Adorned is more than a clothing brand. We're building a community of women who encourage one another in faith and fitness. Through our platform, events, and social channels, we create spaces where women uplift each other.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SCRIPTURE BANNER ===== -->
+    <section class="scripture">
+        <div class="scripture-inner fade-in">
+            <div class="scripture-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+            </div>
+            <blockquote>"And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him."</blockquote>
+            <cite>Colossians 3:17 (NIV)</cite>
+        </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section class="team">
+        <div class="team-inner">
+            <div class="section-header fade-in">
+                <h2>Meet the Team</h2>
+                <p>The women behind Simply Adorned who bring faith, passion, and purpose to everything we create.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span class="placeholder-label">Photo</span>
+                    </div>
+                    <h3>Sarah Mitchell</h3>
+                    <span class="role">Founder & Creative Director</span>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span class="placeholder-label">Photo</span>
+                    </div>
+                    <h3>Grace Hernandez</h3>
+                    <span class="role">Head of Product Design</span>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span class="placeholder-label">Photo</span>
+                    </div>
+                    <h3>Rachel Kim</h3>
+                    <span class="role">Community & Marketing Lead</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta">
+        <div class="cta-inner fade-in">
+            <h2>Join the Simply Adorned Family</h2>
+            <p>Whether you're just beginning your fitness journey or you've been active for years, there's a place for you here. Explore our collection and become part of a community that celebrates faith, strength, and modesty.</p>
+            <div class="cta-buttons">
+                <a href="/shop" class="btn btn-primary">Shop the Collection</a>
+                <a href="/signup" class="btn btn-outline">Sign Up for Updates</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">Simply <span>Adorned</span></a>
+                    <p class="tagline">Faith-forward activewear designed for women who move with purpose and dress with intention.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="/shop/tops">Tops</a></li>
+                        <li><a href="/shop/bottoms">Bottoms</a></li>
+                        <li><a href="/shop/sets">Matching Sets</a></li>
+                        <li><a href="/shop/accessories">Accessories</a></li>
+                        <li><a href="/shop/new-arrivals">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about">Our Story</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/shipping">Shipping Info</a></li>
+                        <li><a href="/returns">Returns & Exchanges</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="/signin">Sign In</a></li>
+                        <li><a href="/register">Create Account</a></li>
+                        <li><a href="/orders">Order History</a></li>
+                        <li><a href="/wishlist">Wishlist</a></li>
+                        <li><a href="/rewards">Rewards Program</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Simply Adorned Active. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+
+        /* --- Header scroll effect --- */
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 10) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        /* --- Mobile nav toggle --- */
+        var hamburger = document.getElementById('hamburger');
+        var mobileNav = document.getElementById('mobileNav');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+
+        /* Close mobile nav on link click */
+        var mobileLinks = mobileNav.querySelectorAll('a');
+        mobileLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                mobileNav.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        /* --- My Account visibility based on localStorage --- */
+        var isLoggedIn = !!localStorage.getItem('userToken');
+        if (isLoggedIn) {
+            var desktopAccount = document.querySelector('.nav-account');
+            var mobileAccount = document.querySelector('.mobile-account');
+            if (desktopAccount) desktopAccount.classList.add('visible');
+            if (mobileAccount) mobileAccount.classList.add('visible');
+        }
+
+        /* --- Fade-in on scroll (IntersectionObserver) --- */
+        var fadeElements = document.querySelectorAll('.fade-in');
+        var observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.15
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(function(el) {
+            observer.observe(el);
+        });
+    })();
+    </script>
+</body>
+</html>

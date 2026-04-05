@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Simply Adorned Active</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #6B7B6E;
+            --color-primary-dark: #4A5A4D;
+            --color-accent: #C9956B;
+            --color-black: #2D2926;
+            --color-cream: #F8F5F0;
+            --color-warm-white: #FDFAF6;
+            --color-border: #D4CFC7;
+            --color-text: #2D2926;
+            --color-text-light: #6B6560;
+            --color-error: #C44B4B;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background: var(--color-cream);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+        }
+        .logo-link {
+            display: block;
+            text-align: center;
+            margin-bottom: 40px;
+            text-decoration: none;
+        }
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-primary-dark);
+        }
+        .logo span { color: var(--color-accent); }
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 36px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        }
+        .login-card h1 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .login-card .subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+        .form-group { margin-bottom: 20px; }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 6px;
+        }
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--color-border);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--color-text);
+            background: var(--color-warm-white);
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: white;
+        }
+        input.input-error { border-color: var(--color-error); }
+        .password-wrap {
+            position: relative;
+        }
+        .password-wrap input { padding-right: 44px; }
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-light);
+            padding: 4px;
+        }
+        .password-toggle:hover { color: var(--color-primary); }
+        .error-message {
+            font-size: 0.8rem;
+            color: var(--color-error);
+            margin-top: 6px;
+            display: none;
+        }
+        .error-message.visible { display: block; }
+        .form-error {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            color: var(--color-error);
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+        .form-error.visible { display: block; }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            margin-top: 8px;
+        }
+        .submit-btn:hover:not(:disabled) { background: var(--color-primary-dark); transform: translateY(-1px); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .submit-btn .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .divider {
+            text-align: center;
+            margin: 28px 0;
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+        }
+        .signup-link {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+        .signup-link a {
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .signup-link a:hover { text-decoration: underline; }
+        .back-home {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .back-home a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .back-home a:hover { color: var(--color-primary); }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <a href="index.html" class="logo-link">
+            <div class="logo">Simply <span>Adorned</span></div>
+        </a>
+        <div class="login-card">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Sign in to access your account and rewards</p>
+
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <form id="loginForm" autocomplete="on">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
+            </form>
+            <div class="divider">Don't have an account?</div>
+            <div class="signup-link">
+                <a href="signup.html">Create your free account</a>
+            </div>
+        </div>
+        <div class="back-home">
+            <a href="index.html">&larr; Back to homepage</a>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var form = document.getElementById('loginForm');
+        var emailInput = document.getElementById('email');
+        var passwordInput = document.getElementById('password');
+        var submitBtn = document.getElementById('submitBtn');
+        var formError = document.getElementById('formError');
+
+        // Password toggle
+        document.getElementById('passwordToggle').addEventListener('click', function() {
+            var type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            this.innerHTML = type === 'password'
+                ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+                : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        });
+
+        // Clear errors on input
+        emailInput.addEventListener('input', function() { clearError('emailError', this); hideFormError(); });
+        passwordInput.addEventListener('input', function() { clearError('passwordError', this); hideFormError(); });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideFormError();
+
+            var email = emailInput.value.trim();
+            var password = passwordInput.value;
+
+            if (!email) { showError('emailError', emailInput, 'Please enter your email'); return; }
+            if (!password) { showError('passwordError', passwordInput, 'Please enter your password'); return; }
+
+            setLoading(true);
+
+            try {
+                var response = await fetch('/.netlify/functions/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                var data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Login failed');
+                }
+
+                // Store auth data
+                localStorage.setItem('userToken', data.token);
+                localStorage.setItem('userId', data.userId);
+                if (data.isAdmin) {
+                    localStorage.setItem('isAdmin', 'true');
+                }
+
+                window.location.href = 'rewards.html';
+
+            } catch (err) {
+                showFormError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        function showError(id, input, msg) {
+            var el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add('visible');
+            input.classList.add('input-error');
+        }
+
+        function clearError(id, input) {
+            document.getElementById(id).classList.remove('visible');
+            input.classList.remove('input-error');
+        }
+
+        function showFormError(msg) {
+            formError.textContent = msg;
+            formError.classList.add('visible');
+        }
+
+        function hideFormError() { formError.classList.remove('visible'); }
+
+        function setLoading(loading) {
+            submitBtn.disabled = loading;
+            submitBtn.innerHTML = loading
+                ? '<span class="spinner"></span>Signing in...'
+                : 'Sign In';
+        }
+    })();
+    </script>
+</body>
+</html>

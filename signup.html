@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Simply Adorned Active</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #6B7B6E;
+            --color-primary-dark: #4A5A4D;
+            --color-accent: #C9956B;
+            --color-black: #2D2926;
+            --color-cream: #F8F5F0;
+            --color-warm-white: #FDFAF6;
+            --color-border: #D4CFC7;
+            --color-text: #2D2926;
+            --color-text-light: #6B6560;
+            --color-error: #C44B4B;
+            --color-success: #4A7B5A;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background: var(--color-cream);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .signup-container { width: 100%; max-width: 480px; }
+        .logo-link { display: block; text-align: center; margin-bottom: 32px; text-decoration: none; }
+        .logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; color: var(--color-primary-dark); }
+        .logo span { color: var(--color-accent); }
+        .signup-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 36px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        }
+        .signup-card h1 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .signup-card .subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+        .optional { font-weight: 400; color: var(--color-text-light); font-size: 0.8rem; }
+        input[type="email"], input[type="password"], input[type="text"], input[type="tel"], input[type="date"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--color-border);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--color-text);
+            background: var(--color-warm-white);
+            transition: border-color 0.2s;
+        }
+        input:focus { outline: none; border-color: var(--color-primary); background: white; }
+        input.input-error { border-color: var(--color-error); }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 44px; }
+        .password-toggle {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer; color: var(--color-text-light); padding: 4px;
+        }
+        .strength-bar {
+            display: flex; gap: 4px; margin-top: 8px; height: 4px;
+        }
+        .strength-segment {
+            flex: 1; border-radius: 2px; background: var(--color-border); transition: background 0.3s;
+        }
+        .strength-label { font-size: 0.75rem; color: var(--color-text-light); margin-top: 4px; }
+        .error-message { font-size: 0.8rem; color: var(--color-error); margin-top: 4px; display: none; }
+        .error-message.visible { display: block; }
+        .form-error {
+            background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px;
+            padding: 12px 16px; font-size: 0.85rem; color: var(--color-error);
+            margin-bottom: 20px; display: none; text-align: center;
+        }
+        .form-error.visible { display: block; }
+        .checkbox-group {
+            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; margin-top: 4px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px; height: 18px; margin-top: 2px;
+            accent-color: var(--color-primary);
+        }
+        .checkbox-group label { font-size: 0.85rem; font-weight: 400; color: var(--color-text-light); cursor: pointer; }
+        .submit-btn {
+            width: 100%; padding: 14px; background: var(--color-primary); color: white;
+            border: none; border-radius: 8px; font-family: var(--font-body); font-size: 1rem;
+            font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s;
+        }
+        .submit-btn:hover:not(:disabled) { background: var(--color-primary-dark); transform: translateY(-1px); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .submit-btn .spinner {
+            display: inline-block; width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.3); border-top-color: white;
+            border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; margin-right: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .login-link { text-align: center; margin-top: 24px; font-size: 0.9rem; color: var(--color-text-light); }
+        .login-link a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+        .login-link a:hover { text-decoration: underline; }
+        .back-home { text-align: center; margin-top: 20px; }
+        .back-home a { color: var(--color-text-light); text-decoration: none; font-size: 0.85rem; }
+        .back-home a:hover { color: var(--color-primary); }
+        .success-message {
+            text-align: center; padding: 40px 20px; display: none;
+        }
+        .success-message.visible { display: block; }
+        .success-message svg { width: 64px; height: 64px; stroke: var(--color-success); margin-bottom: 16px; }
+        .success-message h2 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+        .success-message p { color: var(--color-text-light); margin-bottom: 24px; }
+        .success-message a {
+            display: inline-block; background: var(--color-primary); color: white; padding: 12px 28px;
+            border-radius: 8px; text-decoration: none; font-weight: 600;
+        }
+        @media (max-width: 480px) {
+            .form-row { grid-template-columns: 1fr; }
+            .signup-card { padding: 28px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <a href="index.html" class="logo-link">
+            <div class="logo">Simply <span>Adorned</span></div>
+        </a>
+        <div class="signup-card">
+            <div id="formContent">
+                <h1>Join the Family</h1>
+                <p class="subtitle">Create your free account and start earning rewards</p>
+                <div class="form-error" id="formError" role="alert"></div>
+                <form id="signupForm" autocomplete="on">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone <span class="optional">(optional)</span></label>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthday">Birthday <span class="optional">(optional)</span></label>
+                            <input type="date" id="birthday" name="birthday" autocomplete="bday">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+                            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <div class="strength-bar" id="strengthBar">
+                            <div class="strength-segment" id="seg1"></div>
+                            <div class="strength-segment" id="seg2"></div>
+                            <div class="strength-segment" id="seg3"></div>
+                            <div class="strength-segment" id="seg4"></div>
+                        </div>
+                        <div class="strength-label" id="strengthLabel"></div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" required>
+                        <div class="error-message" id="confirmError"></div>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="marketing" name="marketing" checked>
+                        <label for="marketing">Send me updates about new drops, sales, and faith-filled encouragement</label>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Create Account</button>
+                </form>
+                <div class="login-link">Already have an account? <a href="login.html">Sign in</a></div>
+            </div>
+            <div class="success-message" id="successMessage">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                <h2>Welcome to the Family!</h2>
+                <p>Your account has been created. Sign in to start earning rewards.</p>
+                <a href="login.html">Sign In Now</a>
+            </div>
+        </div>
+        <div class="back-home"><a href="index.html">&larr; Back to homepage</a></div>
+    </div>
+
+    <script>
+    (function() {
+        var form = document.getElementById('signupForm');
+        var submitBtn = document.getElementById('submitBtn');
+        var formError = document.getElementById('formError');
+
+        // Password toggle
+        document.getElementById('passwordToggle').addEventListener('click', function() {
+            var pw = document.getElementById('password');
+            pw.type = pw.type === 'password' ? 'text' : 'password';
+        });
+
+        // Phone formatting
+        document.getElementById('phone').addEventListener('input', function() {
+            var val = this.value.replace(/\D/g, '');
+            if (val.length >= 6) this.value = '(' + val.slice(0,3) + ') ' + val.slice(3,6) + '-' + val.slice(6,10);
+            else if (val.length >= 3) this.value = '(' + val.slice(0,3) + ') ' + val.slice(3);
+            else this.value = val;
+        });
+
+        // Password strength
+        document.getElementById('password').addEventListener('input', function() {
+            var pw = this.value;
+            var score = 0;
+            if (pw.length >= 8) score++;
+            if (/[A-Z]/.test(pw)) score++;
+            if (/[a-z]/.test(pw)) score++;
+            if (/[0-9]/.test(pw)) score++;
+            if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+            var labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+            var colors = ['', '#C44B4B', '#D4A017', '#8FA893', '#4A7B5A'];
+            var level = pw.length === 0 ? 0 : Math.min(Math.max(score - 1, 0), 3) + 1;
+
+            for (var i = 1; i <= 4; i++) {
+                document.getElementById('seg' + i).style.background = i <= level ? colors[level] : 'var(--color-border)';
+            }
+            document.getElementById('strengthLabel').textContent = pw.length > 0 ? labels[level] : '';
+            document.getElementById('strengthLabel').style.color = colors[level];
+            clearError('passwordError', this);
+        });
+
+        // Clear errors
+        ['name', 'email', 'confirmPassword'].forEach(function(id) {
+            document.getElementById(id).addEventListener('input', function() {
+                clearError(id + (id === 'confirmPassword' ? '' : 'Error').replace('confirmPasswordError', 'confirmError'), this);
+                formError.classList.remove('visible');
+            });
+        });
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            clearError('confirmError', this);
+        });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            formError.classList.remove('visible');
+
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var birthday = document.getElementById('birthday').value;
+            var password = document.getElementById('password').value;
+            var confirm = document.getElementById('confirmPassword').value;
+            var marketing = document.getElementById('marketing').checked;
+
+            if (!name) { showError('nameError', document.getElementById('name'), 'Please enter your name'); return; }
+            if (!email) { showError('emailError', document.getElementById('email'), 'Please enter your email'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('emailError', document.getElementById('email'), 'Please enter a valid email'); return; }
+            if (password.length < 8) { showError('passwordError', document.getElementById('password'), 'Password must be at least 8 characters'); return; }
+            if (password !== confirm) { showError('confirmError', document.getElementById('confirmPassword'), 'Passwords do not match'); return; }
+
+            setLoading(true);
+            try {
+                var response = await fetch('/.netlify/functions/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, email: email, phone: phone, password: password, marketingEmails: marketing, birthday: birthday || undefined })
+                });
+                var data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Signup failed');
+
+                document.getElementById('formContent').style.display = 'none';
+                document.getElementById('successMessage').classList.add('visible');
+            } catch (err) {
+                formError.textContent = err.message;
+                formError.classList.add('visible');
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        function showError(id, input, msg) {
+            var el = document.getElementById(id);
+            el.textContent = msg; el.classList.add('visible');
+            input.classList.add('input-error');
+        }
+        function clearError(id, input) {
+            document.getElementById(id).classList.remove('visible');
+            input.classList.remove('input-error');
+        }
+        function setLoading(loading) {
+            submitBtn.disabled = loading;
+            submitBtn.innerHTML = loading ? '<span class="spinner"></span>Creating Account...' : 'Create Account';
+        }
+    })();
+    </script>
+</body>
+</html>
